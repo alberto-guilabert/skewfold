@@ -10,11 +10,11 @@ import json
 import numpy as np
 from scipy.special import roots_legendre
 
-from volcal.heston import HestonPricer
-from volcal.rough_heston import RoughHestonParams, RoughHestonPricer, AdamsConfig, SinhConfig
-from volcal.rough_heston.characteristic_function.pade import _checked_coefficients, _evaluate
-from volcal.rough_heston.characteristic_function import riccati_rhs
-from volcal.utils.black import iv_solver
+from skewfold.heston import HestonPricer
+from skewfold.rough_heston import RoughHestonParams, RoughHestonPricer, AdamsConfig, SinhConfig
+from skewfold.rough_heston.characteristic_function.pade import _checked_coefficients, _evaluate
+from skewfold.rough_heston.characteristic_function import riccati_rhs
+from skewfold.utils.black import iv_solver
 
 
 def standard_adams(u,T,p,n):

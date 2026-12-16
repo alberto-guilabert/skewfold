@@ -9,7 +9,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from volcal.rough_heston import rough_heston_cf_adams as adams, rough_heston_cf_pade as pade
+from skewfold.rough_heston import rough_heston_cf_adams as adams, rough_heston_cf_pade as pade
 from test_pade_coefficients import PARAMS
 from test_cf_identities import classical_heston_cf
 

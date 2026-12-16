@@ -1,7 +1,7 @@
 """CF invariants and an independent classical-Heston reference.
 
 The analytic oracle solves the classical affine Riccati equation using the
-decaying exponential branch; it imports no volcal Heston or legacy code.
+decaying exponential branch; it imports no skewfold Heston or legacy code.
 It is checked separately against a high-accuracy DOP853 integration of the
 classical ODE. At H=0.5, (kappa,theta,sigma,v0,rho) map identically, with sigma
 the CIR diffusion coefficient (not sigma/kappa). Carry/log-spot phases are zero
@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 from scipy.integrate import solve_ivp
 
-from volcal.rough_heston import RoughHestonParams, rough_heston_cf_adams as cf
+from skewfold.rough_heston import RoughHestonParams, rough_heston_cf_adams as cf
 
 
 PARAMS = RoughHestonParams(0.1, 1.5, 0.04, 0.4, 0.04, -0.7)

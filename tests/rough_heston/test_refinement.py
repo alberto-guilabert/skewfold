@@ -4,8 +4,8 @@ import ast
 import inspect
 import numpy as np
 import pytest
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.pricer import (RoughHestonPricer, AdamsConfig, PadeConfig,
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.pricer import (RoughHestonPricer, AdamsConfig, PadeConfig,
     SinhConfig, RefinementConfig, FourierRefinementConfig, AdamsRefinementConfig,
     refine_prices, ConvergenceError)
 
@@ -83,14 +83,14 @@ def test_nonfinite_prices(monkeypatch,bad):
 
 @pytest.mark.parametrize('bad',[np.nan,np.inf])
 def test_nonfinite_cf(monkeypatch,bad):
-    import volcal.rough_heston.pricer.main as main
+    import skewfold.rough_heston.pricer.main as main
     monkeypatch.setattr(main,'rough_heston_cf_pade',lambda u,*a,**kw: np.full(u.shape,bad))
     r=refine_prices(RoughHestonPricer('pade'),**ARGS)
     assert not r.converged and 'nonfinite CF' in r.failures[0]
 
 
 def test_pade_singularity_no_fallback(monkeypatch):
-    import volcal.rough_heston.pricer.main as main
+    import skewfold.rough_heston.pricer.main as main
     def forbidden(*a,**kw): raise AssertionError('fallback')
     monkeypatch.setattr(main,'rough_heston_cf_adams',forbidden)
     r=refine_prices(RoughHestonPricer('pade',PadeConfig(5)),
@@ -108,7 +108,7 @@ def test_known_wing_unclipped():
 
 
 def test_no_recursion():
-    import volcal.rough_heston.pricer.refinement as module
+    import skewfold.rough_heston.pricer.refinement as module
     tree=ast.parse(inspect.getsource(module))
     for node in ast.walk(tree):
         if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
@@ -155,7 +155,7 @@ def test_parity_failure_in_refinement(monkeypatch):
 
 
 def test_rational_pole_message_preserved(monkeypatch):
-    import volcal.rough_heston.pricer.main as main
+    import skewfold.rough_heston.pricer.main as main
     def pole(*args,**kwargs): raise FloatingPointError('Padé order=4: rational pole/near pole at t**alpha=0.1')
     monkeypatch.setattr(main,'rough_heston_cf_pade',pole)
     r=refine_prices(RoughHestonPricer('pade'),**ARGS)

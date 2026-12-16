@@ -4,12 +4,12 @@ from pathlib import Path
 import json
 import numpy as np
 from scipy.optimize import least_squares
-from volcal.rough_heston import (RoughHestonParams, RoughHestonPricer, AdamsConfig,
+from skewfold.rough_heston import (RoughHestonParams, RoughHestonPricer, AdamsConfig,
                                  PadeConfig, SinhConfig)
-from volcal.rough_heston.calibrator import (PreparedQuotes, CalibrationObjective,
+from skewfold.rough_heston.calibrator import (PreparedQuotes, CalibrationObjective,
                                             CalibrationConfig)
-from volcal.rough_heston.calibrator.loss import quote_iv
-from volcal.utils import black
+from skewfold.rough_heston.calibrator.loss import quote_iv
+from skewfold.utils import black
 
 ROOT = Path(__file__).parent/'results'
 TRUTHS = [.05,.1,.2,.4]

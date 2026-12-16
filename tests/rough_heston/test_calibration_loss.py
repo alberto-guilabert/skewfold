@@ -1,11 +1,11 @@
 from dataclasses import replace
 import numpy as np
 import pytest
-from volcal.rough_heston import RoughHestonParams, PARAMETER_ORDER
-from volcal.rough_heston.calibrator import (PreparedQuotes, CalibrationConfig,
+from skewfold.rough_heston import RoughHestonParams, PARAMETER_ORDER
+from skewfold.rough_heston.calibrator import (PreparedQuotes, CalibrationConfig,
     ObjectiveConfig, CalibrationObjective)
-from volcal.rough_heston.pricer import RoughHestonPricer, PadeConfig
-from volcal.utils.black_scholes import vega
+from skewfold.rough_heston.pricer import RoughHestonPricer, PadeConfig
+from skewfold.utils.black_scholes import vega
 
 
 def quotes(**kw):

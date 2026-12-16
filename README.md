@@ -1,6 +1,8 @@
-![volcal — stochastic volatility pricing and calibration. Synthetic implied volatility surface from 30 to 730 days.](docs/figures/hero.png)
+![skewfold — stochastic volatility pricing and calibration. Synthetic implied volatility surface from 30 to 730 days.](docs/figures/hero.png)
 
-# volcal
+# Skewfold
+
+*The geometry of volatility.*
 
 **How much of a calibration error comes from the model, and how much comes from the numerical solver?** This Python library prices European options under Heston, SABR and Rough Heston. It pairs a fast calibration path with independent repricing, convergence checks and reproducible experiments.
 
@@ -44,9 +46,9 @@ For pricing alone use `python -m pip install -e .`. The `excel` and `research` e
 
 ```python
 import numpy as np
-from volcal.heston import HestonPricer
-from volcal.sabr import SABRParams, SABRPricer
-from volcal.rough_heston import AdamsConfig, RoughHestonParams, RoughHestonPricer
+from skewfold.heston import HestonPricer
+from skewfold.sabr import SABRParams, SABRPricer
+from skewfold.rough_heston import AdamsConfig, RoughHestonParams, RoughHestonPricer
 
 trade = dict(T=0.5, K=np.array([90., 100., 110.]),
              option_params=(100., 0.04, 0.015), option_type="call")

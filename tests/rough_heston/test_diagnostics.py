@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from volcal.rough_heston.pricer import (finite_values, no_arbitrage_bounds,
+from skewfold.rough_heston.pricer import (finite_values, no_arbitrage_bounds,
     price_bounds, put_call_parity, strike_monotonicity, strike_convexity, price_change)
 
 

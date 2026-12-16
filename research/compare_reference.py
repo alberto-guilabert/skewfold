@@ -7,8 +7,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from volcal.rough_heston import RoughHestonParams, rough_heston_cf_adams
-from volcal.rough_heston.characteristic_function.pade import _checked_coefficients, _evaluate
+from skewfold.rough_heston import RoughHestonParams, rough_heston_cf_adams
+from skewfold.rough_heston.characteristic_function.pade import _checked_coefficients, _evaluate
 
 
 def compare(source):

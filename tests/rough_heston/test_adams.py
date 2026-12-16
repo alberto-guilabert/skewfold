@@ -14,9 +14,9 @@ import sys
 import numpy as np
 import pytest
 
-from volcal.rough_heston import RoughHestonParams, rough_heston_cf_adams as cf
-from volcal.rough_heston.characteristic_function import leading_riccati_term
-from volcal.rough_heston.characteristic_function.adams import (
+from skewfold.rough_heston import RoughHestonParams, rough_heston_cf_adams as cf
+from skewfold.rough_heston.characteristic_function import leading_riccati_term
+from skewfold.rough_heston.characteristic_function.adams import (
     _adams_weights, _solve_riccati_path,
 )
 
@@ -181,8 +181,8 @@ def test_import_does_not_load_plotting_or_market_data():
     env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[2] / "src"))
     subprocess.run([
         sys.executable, "-B", "-c",
-        "import sys; import volcal.rough_heston; "
+        "import sys; import skewfold.rough_heston; "
         "assert 'matplotlib' not in sys.modules; "
-        "assert 'volcal.market_data' not in sys.modules; "
+        "assert 'skewfold.market_data' not in sys.modules; "
         "assert not any('migration_source' in name for name in sys.modules)",
     ], check=True, env=env, capture_output=True, text=True)

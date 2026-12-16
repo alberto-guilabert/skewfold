@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from volcal.rough_heston import rough_heston_cf_pade as cf
-from volcal.rough_heston.characteristic_function import pade
+from skewfold.rough_heston import rough_heston_cf_pade as cf
+from skewfold.rough_heston.characteristic_function import pade
 from test_pade_coefficients import PARAMS
 
 

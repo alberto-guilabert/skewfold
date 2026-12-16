@@ -5,11 +5,11 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from volcal.rough_heston.calibrator import CalibrationConfig, CalibrationObjective
-from volcal.rough_heston.calibrator.profile import h_grid, profile_h, fixed_config, financial_metrics, _select
-from volcal.rough_heston.calibrator.synthetic import synthetic_quotes, TRUE_PARAMS
-from volcal.rough_heston.pricer import RoughHestonPricer, PadeConfig, AdamsConfig, SinhConfig
-from volcal.rough_heston.calibrator.result import RepricingResult
+from skewfold.rough_heston.calibrator import CalibrationConfig, CalibrationObjective
+from skewfold.rough_heston.calibrator.profile import h_grid, profile_h, fixed_config, financial_metrics, _select
+from skewfold.rough_heston.calibrator.synthetic import synthetic_quotes, TRUE_PARAMS
+from skewfold.rough_heston.pricer import RoughHestonPricer, PadeConfig, AdamsConfig, SinhConfig
+from skewfold.rough_heston.calibrator.result import RepricingResult
 
 PADE = RoughHestonPricer('pade', PadeConfig(4), SinhConfig(spacing=.05, nodes=120))
 
@@ -61,7 +61,7 @@ def test_selection_prefers_converged_and_preserves_failure():
 def test_missing_iv_coverage_is_explicit():
     quotes = synthetic_quotes(PADE)
     result = RepricingResult(PADE, prices=quotes.market_price, loss=0.)
-    with patch('volcal.rough_heston.calibrator.profile.iv_solver', return_value=np.nan):
+    with patch('skewfold.rough_heston.calibrator.profile.iv_solver', return_value=np.nan):
         metrics = financial_metrics(result, quotes)
     assert metrics['iv_comparisons'] == 0
     assert metrics['iv_rmse_bps'] is None
@@ -70,7 +70,7 @@ def test_missing_iv_coverage_is_explicit():
 
 
 def test_small_profile():
-    from volcal.rough_heston.calibrator import profile as module
+    from skewfold.rough_heston.calibrator import profile as module
     # Smaller Fourier range avoids high-frequency Adams instability at the
     # deliberately under-optimized, broad-bound smoke-test parameters.
     pade = RoughHestonPricer('pade', PadeConfig(4), SinhConfig(spacing=.05, nodes=80))

@@ -5,14 +5,14 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from volcal.utils import black, black_scholes
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.calibrator import PreparedQuotes, CalibrationObjective, CalibrationConfig
-from volcal.rough_heston.calibrator.loss import price_quotes, quote_iv
-from volcal.rough_heston.calibrator.pipeline import _reprice, calibrate
-from volcal.rough_heston.calibrator.profile import financial_metrics
-from volcal.rough_heston.pricer import RoughHestonPricer, RefinementConfig, refine_prices
-from volcal.rough_heston.pricer.diagnostics import no_arbitrage_bounds, put_call_parity
+from skewfold.utils import black, black_scholes
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.calibrator import PreparedQuotes, CalibrationObjective, CalibrationConfig
+from skewfold.rough_heston.calibrator.loss import price_quotes, quote_iv
+from skewfold.rough_heston.calibrator.pipeline import _reprice, calibrate
+from skewfold.rough_heston.calibrator.profile import financial_metrics
+from skewfold.rough_heston.pricer import RoughHestonPricer, RefinementConfig, refine_prices
+from skewfold.rough_heston.pricer.diagnostics import no_arbitrage_bounds, put_call_parity
 
 
 PARAMS = RoughHestonParams(.2, 1.5, .04, .4, .04, -.7)
@@ -154,7 +154,7 @@ def test_refinement_propagates_forward_at_every_stage(monkeypatch, method):
 
 
 def test_pipeline_forwards_to_adams_and_refinement_without_optimization(monkeypatch):
-    import volcal.rough_heston.calibrator.pipeline as pipeline
+    import skewfold.rough_heston.calibrator.pipeline as pipeline
     q = forward_quotes()
     seen, refinements = [], []
     def price(self, **kw):

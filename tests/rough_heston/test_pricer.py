@@ -1,8 +1,8 @@
 from dataclasses import replace
 import numpy as np
 import pytest
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.pricer import AdamsConfig, PadeConfig, RoughHestonPricer, SinhConfig
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.pricer import AdamsConfig, PadeConfig, RoughHestonPricer, SinhConfig
 
 PARAMS=RoughHestonParams(.2,1.5,.04,.4,.04,-.7)
 

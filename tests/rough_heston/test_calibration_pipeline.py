@@ -1,8 +1,8 @@
 from dataclasses import FrozenInstanceError
 import numpy as np
 import pytest
-from volcal.rough_heston.calibrator import calibrate, CalibrationConfig, CalibrationError
-from volcal.rough_heston.pricer import RoughHestonPricer
+from skewfold.rough_heston.calibrator import calibrate, CalibrationConfig, CalibrationError
+from skewfold.rough_heston.pricer import RoughHestonPricer
 from test_calibration_loss import quotes as two_quotes
 
 
@@ -26,7 +26,7 @@ def test_fixed_evaluations_diagnostics_and_status(monkeypatch):
         if p.sigma>.5: raise FloatingPointError('test rational pole')
         return np.full(len(kw['K']),100*p.v0)
     monkeypatch.setattr(RoughHestonPricer,'vanilla_price',price)
-    import volcal.rough_heston.calibrator.pipeline as pipeline
+    import skewfold.rough_heston.calibrator.pipeline as pipeline
     monkeypatch.setattr(pipeline,'refine_prices',lambda *a,**kw: pytest.fail('refinement during optimization'))
     result=calibrate(quotes(),RoughHestonPricer('pade'),CalibrationConfig(de_popsize=2,de_maxiter=0,lbfgsb_maxiter=10))
     assert result.failed_numerical_evaluations > 0
@@ -75,9 +75,9 @@ def test_seed_reproducibility(monkeypatch):
 
 
 def test_failed_final_repricing_has_no_prices(monkeypatch):
-    import volcal.rough_heston.calibrator.pipeline as pipeline
-    from volcal.rough_heston import RoughHestonParams
-    from volcal.rough_heston.calibrator import CalibrationObjective
+    import skewfold.rough_heston.calibrator.pipeline as pipeline
+    from skewfold.rough_heston import RoughHestonParams
+    from skewfold.rough_heston.calibrator import CalibrationObjective
     objective=CalibrationObjective(quotes(),RoughHestonPricer('pade'))
     monkeypatch.setattr(RoughHestonPricer,'vanilla_price',lambda self,**kw: np.full(len(kw['K']),np.nan))
     result=pipeline._reprice(objective,RoughHestonParams(.2,1.5,.04,.4,.04,-.7),objective.pricer)
@@ -85,8 +85,8 @@ def test_failed_final_repricing_has_no_prices(monkeypatch):
 
 
 def test_post_validation_does_not_change_optimum(monkeypatch):
-    import volcal.rough_heston.calibrator.pipeline as pipeline
-    from volcal.rough_heston.pricer import RefinementConfig
+    import skewfold.rough_heston.calibrator.pipeline as pipeline
+    from skewfold.rough_heston.pricer import RefinementConfig
     stages=[]
     def price(self,**kw):
         stages.append(self.cf_method)
