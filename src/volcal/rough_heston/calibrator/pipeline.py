@@ -41,18 +41,19 @@ def _reprice(objective, params, pricer, calibration_prices=None):
                 if len(calls) and len(puts):
                     ds.append(((int(calls[0]), int(puts[0])), put_call_parity(
                         p[calls[:1]], p[puts[:1]], T=t, K=[strike], option_params=(s, r, q), **forward)))
-        iv_errors = []
+        iv_errors, iv_failures = [], []
         for i, value in enumerate(p):
             try:
                 market_iv = quotes.market_iv[i] if quotes.market_iv is not None else quote_iv(quotes, i, quotes.market_price[i])
                 model_iv = quote_iv(quotes, i, value)
-                if np.isfinite(market_iv) and np.isfinite(model_iv):
-                    iv_errors.append(abs(model_iv - market_iv))
-            except (ValueError, FloatingPointError, OverflowError):
-                pass  # Explicit count below identifies how many IV comparisons exist.
+                if not np.isfinite([model_iv,market_iv]).all():
+                    raise FloatingPointError("nonfinite IV")
+                iv_errors.append(abs(model_iv - market_iv))
+            except (ValueError, FloatingPointError, OverflowError) as exc:
+                iv_failures.append((i,str(exc)))
         return RepricingResult(pricer, tuple(p), objective.loss(p), tuple(ds), '',
-            float(max(abs(p - quotes.market_price))), max(iv_errors) if iv_errors else None,
-            len(iv_errors), None if calibration_prices is None else float(max(abs(p - calibration_prices))))
+            float(max(abs(p - quotes.market_price))), max(iv_errors) if not iv_failures else None,
+            len(iv_errors), None if calibration_prices is None else float(max(abs(p - calibration_prices))),tuple(iv_failures))
     except (ValueError, FloatingPointError, OverflowError, np.linalg.LinAlgError) as exc:
         return RepricingResult(pricer, failure=f'{type(exc).__name__}: {exc}')
 

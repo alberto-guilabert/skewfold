@@ -28,8 +28,8 @@ class PadeConfig:
 
     def __post_init__(self):
         if (isinstance(self.order, (bool, np.bool_)) or not isinstance(self.order, Integral)
-                or self.order not in (2, 3, 4, 5)):
-            raise ValueError('order must be 2, 3, 4 or 5')
+                or self.order not in (2, 3, 4, 5, 6)):
+            raise ValueError('order must be 2, 3, 4, 5 or 6')
 
 
 @dataclass(frozen=True)

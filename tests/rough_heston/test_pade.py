@@ -9,7 +9,7 @@ from volcal.rough_heston.characteristic_function import pade
 from test_pade_coefficients import PARAMS
 
 
-@pytest.mark.parametrize('order',[2,3,4,5])
+@pytest.mark.parametrize('order',[2,3,4,5,6])
 @pytest.mark.parametrize('H',[.05,.2,.499999,.5])
 def test_identities_shapes_and_continuity(order,H):
     p=replace(PARAMS,H=H)
@@ -33,7 +33,7 @@ def test_identities_shapes_and_continuity(order,H):
     assert max(abs(z))<=1+1e-14
 
 
-@pytest.mark.parametrize('order',[True,False,0,1,6,7,2.,'5',None])
+@pytest.mark.parametrize('order',[True,False,0,1,7,8,2.,'5',None])
 def test_invalid_order(order):
     with pytest.raises(ValueError,match='supported integers'):
         cf(0,0,PARAMS,order=order)
@@ -48,7 +48,7 @@ def test_invalid_params():
     with pytest.raises(TypeError):cf(1,1,{})
 
 
-@pytest.mark.parametrize('order',[2,3,4,5])
+@pytest.mark.parametrize('order',[2,3,4,5,6])
 def test_special_identities_precede_coefficients(monkeypatch,order):
     def forbidden(*args):raise AssertionError('coefficients must not be evaluated')
     monkeypatch.setitem(pade.COEFFICIENTS,order,forbidden)
@@ -84,7 +84,7 @@ def test_singular_asymptotic_configuration():
         cf(1,1,params,order=5)
 
 
-@pytest.mark.parametrize('order',[2,3,4,5])
+@pytest.mark.parametrize('order',[2,3,4,5,6])
 def test_fixed_time_quadrature_against_independent_adaptive_integral(order):
     p=replace(PARAMS,H=.05);u=3-.5j;T=2
     num,den=pade._checked_coefficients(u,T,p,order)

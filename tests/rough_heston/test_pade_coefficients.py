@@ -39,7 +39,7 @@ def residuals(p,q,b,g):
     return small,large[:n]
 
 
-@pytest.mark.parametrize('n', [2,3,4,5])
+@pytest.mark.parametrize('n', [2,3,4,5,6])
 @pytest.mark.parametrize('H', [.05,.1,.2,.3,.49,.499999,.5])
 @pytest.mark.parametrize('u', [.001,1,10,2-.5j])
 def test_independent_matching(n,H,u):

@@ -17,7 +17,7 @@ def main():
     u=np.linspace(.1,20,64);T=.5
     ref=adams(u,T,p,time_steps=3200)
     methods={'Adams 1600':lambda:adams(u,T,p,time_steps=1600)}
-    methods.update({f'Pade {n}':lambda n=n:pade(u,T,p,order=n) for n in range(2,6)})
+    methods.update({f'Pade {n}':lambda n=n:pade(u,T,p,order=n) for n in range(2,7)})
     output={}
     for name,fn in methods.items():
         value=fn()  # warm up; exclude compilation
@@ -28,7 +28,7 @@ def main():
                       'max_abs_error':float(max(abs(value-ref))),
                       'max_rel_error':float(max(abs(value-ref)/abs(ref)))}
     scan={}
-    for n in range(2,6):
+    for n in range(2,7):
         failures=[];minimum=1.;count=0
         for H in [.01,.05,.1,1/6-1e-6,2/3-.5,1/6+1e-6,.2,.3,.49,.5]:
             for rho,sigma in [(-.9,.8),(.9,.8),(0,.1)]:

@@ -30,7 +30,7 @@ def feller_ok(params: Mapping[str, float]) -> bool:
     kappa = float(params["kappa"])
     theta = float(params["theta"])
     sigma = float(params["sigma"])
-    return bool(2.0 * kappa * theta > sigma * sigma)
+    return bool(2.0 * kappa * theta >= sigma * sigma)
 
 
 def print_calibration_summary(
@@ -67,35 +67,17 @@ def print_calibration_summary(
     print(_line("-"))
     print(_fmt_params_table(params_opt, keys))
 
-    # deltas vs init
-    try:
-        dx = np.asarray(x_opt, dtype=float) - np.asarray(x_init, dtype=float)
-        print(_line("-"))
-        print("Δ vs init (x_opt - x_init)")
-        print(_line("-"))
-        for k, d in zip(keys, dx):
-            print(f"  {k:<8}  {d: .6e}")
-    except Exception:
-        pass
-
-    # optional: show DE -> opt delta
-    if x_de is not None:
-        try:
-            dx2 = np.asarray(x_opt, dtype=float) - np.asarray(x_de, dtype=float)
-            print(_line("-"))
-            print("Δ vs DE (x_opt - x_de)")
-            print(_line("-"))
-            for k, d in zip(keys, dx2):
-                print(f"  {k:<8}  {d: .6e}")
-        except Exception:
-            pass
-
+    for label, start in [('init',x_init),('DE',x_de)]:
+        if start is not None:
+            print(f"Change from {label}")
+            for key, delta in zip(keys,np.asarray(x_opt)-start,strict=True):
+                print(f"  {key:<8}  {delta: .6e}")
     # checks
     print(_line("-"))
     print("Sanity checks")
     print(_line("-"))
     if all(k in params_opt for k in ("kappa", "theta", "sigma")):
-        print(f"  Feller      : {feller_ok(params_opt)}  (2*kappa*theta > sigma^2)")
+        print(f"  Feller      : {feller_ok(params_opt)}  (2*kappa*theta >= sigma^2)")
     else:
         print("  Feller      : n/a")
 

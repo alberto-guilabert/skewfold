@@ -46,7 +46,7 @@ def fixed_config(h, config):
 
 def financial_metrics(repricing, quotes):
     """Actual IV inversions; incomplete IV coverage never yields partial RMSE."""
-    out = dict(objective=repricing.loss, financial_checks_passed=repricing.passed,
+    out = dict(iv_failures=[], objective=repricing.loss, financial_checks_passed=repricing.passed,
                failure=repricing.failure, iv_comparisons=0, price_rmse=None,
                max_price_error=None, iv_rmse_bps=None, iv_mae_bps=None,
                max_iv_error_bps=None)
@@ -67,10 +67,11 @@ def financial_metrics(repricing, quotes):
                 market = quotes.market_iv[i] if quotes.market_iv is not None else quote_iv(quotes, i, quotes.market_price[i])
                 model_iv = quote_iv(quotes, i, price)
             error = (model_iv - market) * 1e4
-            if np.isfinite(error):
-                errors.append(error)
-        except (ValueError, FloatingPointError, OverflowError):
-            pass
+            if not np.isfinite(error):
+                raise FloatingPointError("nonfinite IV error")
+            errors.append(error)
+        except (ValueError, FloatingPointError, OverflowError) as exc:
+            out['iv_failures'].append((i,str(exc)))
     out['iv_comparisons'] = len(errors)
     if len(errors) == len(quotes.T):
         errors = np.asarray(errors)

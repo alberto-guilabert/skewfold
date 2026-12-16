@@ -3,7 +3,12 @@ import numpy as np
 import pytest
 from volcal.rough_heston.calibrator import calibrate, CalibrationConfig, CalibrationError
 from volcal.rough_heston.pricer import RoughHestonPricer
-from test_calibration_loss import quotes
+from test_calibration_loss import quotes as two_quotes
+
+
+def quotes():
+    # Mock prices of 4 to 7 are admissible for OTM options only.
+    return two_quotes(option_type=['put','call'])
 
 
 def test_no_valid_prices_is_error(monkeypatch):

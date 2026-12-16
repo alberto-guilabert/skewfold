@@ -6,8 +6,8 @@ the previous time node's remainder; subsequent Picard corrections use the
 current node's iterate, exactly as in the legacy implementation.
 
 Only numerical kernels use Numba. No fastmath, file cache, global coefficient
-cache, plotting, or import-time computation is used. The dense O(M**2) weight
-matrix belongs to a single CF call and is released afterwards. Runtime is
+cache, plotting, or import-time computation is used. Store the O(M) lag weights
+and first-node corrections once per CF call. Runtime is
 O(len(u)*M**2); frequency paths are independent and computed in parallel.
 
 Reference: Boyarchenko, de Innocentis & Levendorskii, arXiv:2508.15080v1,
@@ -26,20 +26,15 @@ from .riccati import _frequencies, _log_cf_from_path, _validate_maturity, _valid
 
 @njit(cache=False)
 def _adams_weights(alpha, delta, steps, gamma2):
-    """A[j,k] integrates nodal RHS values up to t_k with the fractional kernel."""
+    """Row zero stores left endpoints, row one the kernel by time lag."""
     const = delta**alpha / gamma2
-    weights = np.zeros((steps + 1, steps + 1), dtype=np.float64)
+    weights = np.zeros((2, steps + 1), dtype=np.float64)
     x = np.arange(0, steps + 2, dtype=np.float64)
     powers = x**(alpha + 1.0)
-    differences = powers[2:] - 2.0*powers[1:-1] + powers[:-2]
-    for k in range(1, steps + 1):
-        column = const * differences[:k]
-        weights[:k, k] = column[::-1]
-        previous = k - 1
-        weights[0, k] = const * (
-            previous**(alpha + 1.0) - (previous - alpha)*(previous + 1.0)**alpha
-        )
-        weights[k, k] = const
+    weights[1,0] = const
+    weights[1,1:] = const*(powers[2:] - 2.0*powers[1:-1] + powers[:-2])
+    for k in range(1, steps+1):
+        weights[0,k] = const*((k-1)**(alpha+1.) - (k-1-alpha)*k**alpha)
     return weights
 
 
@@ -61,20 +56,18 @@ def _solve_riccati_path(u, times_alpha, weights, picard_iterations,
         leading[k] = -(0.5 / gamma1) * coefficient * times_alpha[k]
 
     remainder = np.zeros(steps + 1, dtype=np.complex128)
-    predictor = np.zeros(steps + 1, dtype=np.complex128)
     modified = np.zeros(steps + 1, dtype=np.complex128)
     modified[0] = _modified_rhs(u, leading[0], remainder[0], kappa, sigma, rho)
     failed_step = -1
     for k in range(steps):
-        acc = 0.0 + 0.0j
-        for m in range(k + 1):
-            acc += weights[m, k + 1] * modified[m]
-        predictor[k + 1] = acc
-        remainder[k + 1] = predictor[k + 1] + weights[k + 1, k + 1] * _modified_rhs(
+        acc = weights[0, k+1]*modified[0]
+        for m in range(1, k + 1):
+            acc += weights[1, k+1-m] * modified[m]
+        remainder[k + 1] = acc + weights[1, 0] * _modified_rhs(
             u, leading[k + 1], remainder[k], kappa, sigma, rho
         )
         for _ in range(picard_iterations - 1):
-            remainder[k + 1] = predictor[k + 1] + weights[k + 1, k + 1] * _modified_rhs(
+            remainder[k + 1] = acc + weights[1, 0] * _modified_rhs(
                 u, leading[k + 1], remainder[k + 1], kappa, sigma, rho
             )
         modified[k + 1] = _modified_rhs(

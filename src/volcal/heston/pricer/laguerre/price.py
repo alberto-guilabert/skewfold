@@ -1,153 +1,68 @@
-"""
-Heston Vanilla Pricer
----------------------
-
-Vectorized vanilla option pricer under the Heston (1993) model using
-Gauss-Laguerre quadrature and the P1/P2 formulation.
-
-References
-----------
-- Heston, S. L. (1993). "A Closed-Form Solution for Options with Stochastic
-  Volatility with Applications to Bond and Currency Options".
-  Review of Financial Studies, 6(2), 327-343.
-"""
-
-import time
+"""Gauss–Laguerre inversion of the two Heston probabilities."""
 from functools import lru_cache
-
+from numbers import Integral
 import numpy as np
-import matplotlib.pyplot as plt
-from numpy.polynomial.laguerre import laggauss
+from scipy.special import roots_laguerre
+
+from volcal.heston.characteristic import heston_cf as normalized_cf, integrated_variance
+from volcal.utils import black
+from volcal.utils.diagnostics import no_arbitrage_bounds
 
 
-# ============================ LIGHT OPTIMIZATIONS ============================
-@lru_cache(maxsize=None)
-def laggauss_cached(n: int) -> tuple[np.ndarray, np.ndarray]:
-    """Cached Gauss-Laguerre nodes/weights (laggauss is deterministic but expensive)."""
-    return laggauss(n)
+@lru_cache(maxsize=32)
+def laggauss_cached(n):
+    """Nodes and weights for the ordinary Laguerre weight exp(-x)."""
+    if isinstance(n, bool) or not isinstance(n, Integral) or not 2 <= n <= 320:
+        raise ValueError("N must be an integer from 2 to 320")
+    x, w = roots_laguerre(n)
+    x.setflags(write=False)
+    w.setflags(write=False)
+    return x, w
 
 
-# =============================================================================
-def heston_cf(u, s0: float, T: float, r: float, q: float, params: dict, which: int):
-    """
-    Log-price characteristic function under the Heston model (P1/P2 formulation),
-    using common stabilizations (little Heston trap style):
-      - flip Re(d) < 0
-      - invert g when |g| > 1
-      - log1p for log(1 - g e^{dT}) - log(1 - g)
-    """
-    v0 = params["v0"]
-    kappa = params["kappa"]
-    theta = params["theta"]
-    sigma = params["sigma"]
-    rho = params["rho"]
-
-    i = 1j
-    u_bar = 0.5 if which == +1 else -0.5
-    a = kappa * theta
-    b = kappa - (rho * sigma if which == +1 else 0.0)
-
-    u = np.asarray(u, dtype=np.complex128)
-    log_s0 = np.log(s0)
-
-    d = np.sqrt((rho * sigma * i * u - b) ** 2 - sigma**2 * (2.0 * u_bar * i * u - u**2))
-    d = np.where(np.real(d) < 0, -d, d)
-
-    g_plus = b - rho * sigma * i * u + d
-    g_minus = b - rho * sigma * i * u - d
-    g = g_plus / g_minus
-
-    unstable = np.abs(g) > 1.0
-    if np.any(unstable):
-        g = np.where(unstable, 1.0 / g, g)
-        d = np.where(unstable, -d, d)
-
-    exp_dT = np.exp(d * T)
-    log_term = np.log1p(-g * exp_dT) - np.log1p(-g)
-
-    C = (r - q) * i * u * T + (a / sigma**2) * ((b - rho * sigma * i * u + d) * T - 2.0 * log_term)
-    D = ((b - rho * sigma * i * u + d) / sigma**2) * (1.0 - exp_dT) / (1.0 - g * exp_dT)
-    return np.exp(C + D * v0 + i * u * log_s0)
+@lru_cache(maxsize=32)
+def _rule(n):
+    """Unweighted integral rule without forming exp(x) or dividing by tiny weights."""
+    x, _ = laggauss_cached(n)
+    # w_i exp(x_i) = x_i / [n exp(-x_i/2) L_{n-1}(x_i)]^2
+    a = np.exp(-x/2)
+    b = (1-x)*a
+    for j in range(2, n):
+        a, b = b, ((2*j-1-x)*b - (j-1)*a)/j
+    w = x/(n*b)**2
+    if not np.all(np.isfinite(w)):
+        raise FloatingPointError("Laguerre weights outside floating point range")
+    w.setflags(write=False)
+    return x, w
 
 
-def vanilla_price(
-    T: float,
-    K: np.ndarray,
-    option_params: tuple,  # (s0, r, q)
-    heston_params: dict,   # {v0, kappa, theta, sigma, rho}
-    option_type=None,      # None -> all calls, else elementwise 'call'/'put'
-    N: int = 128,
-) -> np.ndarray:
-    """
-    Vectorized Heston vanilla pricing (Gauss-Laguerre) for multiple strikes at one maturity.
-    """
-    s0, r, q = option_params
-    K = np.asarray(K, dtype=float)
-
-    x, w = laggauss_cached(N)
-    u = x.astype(np.complex128)
-
-    const = np.exp(x) / (1j * u)
-    disc_q = np.exp(-q * T)
-    disc_r = np.exp(-r * T)
-
-    cf1 = heston_cf(u, s0, T, r, q, heston_params, which=+1)
-    cf2 = heston_cf(u, s0, T, r, q, heston_params, which=-1)
-
-    logK = np.log(K)
-    exp_term = np.exp(-1j * np.outer(logK, u))
-
-    int_p1 = np.real(exp_term @ (w * (const * cf1))).astype(float)
-    int_p2 = np.real(exp_term @ (w * (const * cf2))).astype(float)
-
-    P1 = 0.5 + int_p1 / np.pi
-    P2 = 0.5 + int_p2 / np.pi
-
-    calls = s0 * disc_q * P1 - K * disc_r * P2
-    if option_type is None:
-        return np.maximum(calls, 0.0)
-
-    puts = K * disc_r * (1.0 - P2) - s0 * disc_q * (1.0 - P1)
-    is_call = np.asarray(option_type) == "call"
-    return np.maximum(np.where(is_call, calls, puts), 0.0)
+def heston_cf(u, s0, T, r, q, params, which):
+    """Legacy log-spot CF under the stock (+1) or cash (-1) numeraire."""
+    if which not in (1,-1) or s0 <= 0 or not np.isfinite([s0,r,q]).all():
+        raise ValueError("invalid numeraire or market")
+    z = np.asarray(u, complex)
+    return np.exp(1j*z*(np.log(s0)+(r-q)*T))*normalized_cf(z-1j if which==1 else z,T,params)
 
 
-# =============================================================================
-if __name__ == "__main__":
-    heston_params = {"kappa": 2, "theta": 0.0314, "sigma": 1.2, "v0": 0.04125, "rho": -0.73}
-
-    s0 = 1.0
-    T = 30.0 / 365.0
-    r = 0.03
-    q = 0.01
-    kmin, kmax = 0.7, 1.3
-
-    fwd = s0 * np.exp((r - q) * T)
-    K = np.linspace(kmin * fwd, kmax * fwd, 100)
-    option_params = (s0, r, q)
-
-    nruns = 10_000
-    n_opts = K.size
-
-    t0 = time.perf_counter()
-    for _ in range(nruns):
-        prices = vanilla_price(T, K, option_params, heston_params, N=185)
-    t1 = time.perf_counter()
-
-    dt = t1 - t0
-    mean_per_run = dt / nruns
-    mean_per_opt = mean_per_run / n_opts
-
-    print(f"Total time: {dt:.6f} s for {nruns} runs")
-    print(f"Mean time per run: {mean_per_run*1e3:.2f} ms")
-    print(f"Mean time per option: {mean_per_opt*1e6:.3f} µs/option  (n_opts={n_opts})")
-
-    plt.figure(figsize=(7, 4))
-    plt.plot(K, prices, "o-", color="tab:blue", label="Heston (Gauss-Laguerre)")
-    plt.xlabel("Strike")
-    plt.ylabel("Option Price")
-    plt.title("Heston Model - European Call Prices")
-    plt.grid(True, alpha=0.3)
-    plt.legend()
-    plt.tight_layout()
-    plt.show()
+def vanilla_price(T, K, option_params, heston_params, option_type=None, N=128, F=None):
+    types = np.asarray('call' if option_type is None else option_type)
+    no_arbitrage_bounds(T=T, K=K, option_params=option_params, option_type=types, F=F)
+    k = np.asarray(K, float)
+    spot,r,q = option_params
+    f = spot*np.exp((r-q)*T) if F is None else F
+    var = integrated_variance(T, heston_params)
+    x, w = _rule(N)
+    if not T or var == 0 or heston_params['sigma'] == 0:
+        return black.price(np.sqrt(var/T) if T else 0., T, k, F=f, r=r, option_type=types)
+    # Scale the frequency window by the model variance, independently of strikes.
+    scale = 1/max(.5, min(2., 7*np.sqrt(var)))
+    u = x*scale
+    phase = np.exp(1j*np.outer(np.log(f)-np.log(k), u))
+    def probability(shift):
+        values = normalized_cf(u+shift, T, heston_params)
+        return (.5+(phase @ (w*values/(1j*x))).real/np.pi).reshape(k.shape)
+    p1, p2 = probability(-1j), probability(0.)
+    result = np.exp(-r*T)*np.where(types == 'call', f*p1-k*p2, k*(1-p2)-f*(1-p1))
+    if not np.all(np.isfinite(result)):
+        raise FloatingPointError("nonfinite Laguerre price")
+    return result

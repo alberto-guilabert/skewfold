@@ -26,6 +26,8 @@ def _terms(iv, T, K, F, r):
     iv, T, K, F, r = _inputs(iv, T, K, F, r)
     with np.errstate(over='raise', invalid='raise'):
         discount = np.exp(-r*T)
+        if np.any(discount == 0):
+            raise FloatingPointError('discount factor underflow')
         std = iv*np.sqrt(T)
         log_m = np.log(F)-np.log(K)
         d1 = np.divide(log_m, std, out=np.zeros_like(std), where=std > 0) + .5*std
@@ -59,12 +61,14 @@ def vega(iv, T, K, *, F, r):
 
 
 def iv_solver(market_price, T, K, *, F, r, option_type='call',
-              sigma_hi=5., max_expand=3, tol=1e-12):
+              sigma_lo=0., sigma_hi=5., max_expand=3, tol=1e-12):
     """Scalar Black IV; reject out-of-bounds/unbracketed prices explicitly."""
-    for value in (market_price, T, K, F, r, sigma_hi, tol):
+    for value in (market_price, T, K, F, r, sigma_lo, sigma_hi, tol):
         a = np.asarray(value)
         if a.ndim or a.dtype.kind not in 'iuf' or not np.isfinite(a):
             raise ValueError('IV inversion requires finite real scalars')
+    if not 0 <= sigma_lo < sigma_hi:
+        raise ValueError("invalid volatility bracket")
     if T <= 0 or sigma_hi <= 0 or tol <= 0:
         raise ValueError('T, sigma_hi and tol must be positive')
     if isinstance(max_expand, bool) or not isinstance(max_expand, (int, np.integer)) or max_expand < 0:
@@ -86,4 +90,4 @@ def iv_solver(market_price, T, K, *, F, r, option_type='call',
         high *= 2
     if residual(high) < 0:
         raise ValueError('Black IV solver failed to bracket a root')
-    return float(brentq(residual, 0., high, xtol=tol, rtol=1e-10))
+    return float(brentq(residual, sigma_lo, high, xtol=tol, rtol=1e-10))

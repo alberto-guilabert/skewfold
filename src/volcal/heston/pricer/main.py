@@ -12,8 +12,7 @@ Method = Literal["laguerre", "sinh"]
 
 class HestonPricer:
     def __init__(self, method: Method = "laguerre") -> None:
-        self.method: Method = method
-        self._engine = price_laguerre if method == "laguerre" else price_sinh
+        self.set_method(method)
 
         # defaults
         self.N: int = 185          # laguerre
@@ -32,6 +31,8 @@ class HestonPricer:
             if extra:
                 raise TypeError(f"laguerre config does not accept: {sorted(extra)}")
             if "N" in kwargs:
+                from .laguerre.price import laggauss_cached
+                laggauss_cached(kwargs["N"])
                 self.N = int(kwargs["N"])
 
         else:  # "sinh"
@@ -47,6 +48,8 @@ class HestonPricer:
         return self
 
     def set_method(self, method: Method) -> "HestonPricer":
+        if method not in ("laguerre", "sinh"):
+            raise ValueError("unknown Heston method")
         self.method = method
         self._engine = price_laguerre if method == "laguerre" else price_sinh
         return self
@@ -58,84 +61,8 @@ class HestonPricer:
         K: NDArray[np.float64],
         option_params: tuple[float, float, float],   # (S0, r, q)
         heston_params: Mapping[str, float],
-        option_type: NDArray[np.str_],
-    ) -> NDArray[np.float64]:
-        K = np.asarray(K, dtype=np.float64)
-        option_type = np.asarray(option_type, dtype=str)
-        option_params = tuple(map(float, option_params))
-        heston_params = dict(heston_params)
-
-        if self.method == "laguerre":
-            out = self._engine(
-                T=float(T),
-                K=K,
-                option_params=option_params,
-                heston_params=heston_params,
-                option_type=option_type,
-                N=int(self.N),
-            )
-        else:
-            out = self._engine(
-                T=float(T),
-                K=K,
-                option_params=option_params,
-                heston_params=heston_params,
-                option_type=option_type,
-                eps=float(self.eps),
-                safety=float(self.safety),
-            )
-
-        return np.asarray(out, dtype=np.float64)
-
-
-
-
-# ======================================================================================
-# Example usage
-# ======================================================================================
-if __name__ == "__main__":
-    import numpy as np
-
-    # Dummy inputs
-    T = 0.5
-    K = np.array([80.0, 90.0, 100.0, 110.0, 120.0], dtype=float)
-    option_params = (100.0, 0.02, 0.01)  # (S0, r, q)
-    heston_params = {"v0": 0.04, "kappa": 1.5, "theta": 0.04, "sigma": 0.6, "rho": -0.7}
-    option_type = np.array(["call"] * K.size, dtype=str)
-
-    # --- Laguerre ---
-    pricer_l = HestonPricer("laguerre").config(N=185)
-    prices_l = pricer_l.vanilla_price(
-        T=T,
-        K=K,
-        option_params=option_params,
-        heston_params=heston_params,
-        option_type=option_type,
-    )
-    print("\n[LAGUERRE]")
-    print("config:", {"N": pricer_l.N})
-    print("prices:", np.round(prices_l, 6))
-
-    # --- Sinh ---
-    pricer_s = HestonPricer("sinh").config(eps=1e-12, safety=0.95)
-    prices_s = pricer_s.vanilla_price(
-        T=T,
-        K=K,
-        option_params=option_params,
-        heston_params=heston_params,
-        option_type=option_type,
-    )
-    print("\n[SINH]")
-    print("config:", {"eps": pricer_s.eps, "safety": pricer_s.safety})
-    print("prices:", np.round(prices_s, 6))
-
-    print("\n\nLaguerre engine:", pricer_l._engine)
-    print("Sinh engine:", pricer_s._engine)
-    print("Laguerre call target:", getattr(pricer_l._engine, "price", pricer_l._engine))
-    print("Sinh call target:", getattr(pricer_s._engine, "price", pricer_s._engine))
-    diff = np.max(np.abs(prices_l - prices_s))
-    print("max|laguerre-sinh| =", diff)
-
-
-
-
+        option_type="call",
+        F=None,
+    ):
+        config = dict(N=self.N) if self.method == "laguerre" else dict(eps=self.eps, safety=self.safety)
+        return self._engine(T, K, option_params, heston_params, option_type, F=F, **config)

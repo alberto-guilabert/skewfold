@@ -26,9 +26,11 @@ class RepricingResult:
     iv_comparisons: int = 0
     max_calibration_price_difference: object = None
 
+    iv_failures: tuple = ()
+
     @property
     def passed(self):
-        return not self.failure and all(d.passed for _, d in self.diagnostics)
+        return not self.failure and not self.iv_failures and all(d.passed for _, d in self.diagnostics)
 
 
 @dataclass(frozen=True)

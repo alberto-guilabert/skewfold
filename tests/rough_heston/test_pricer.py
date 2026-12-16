@@ -64,7 +64,7 @@ def test_config_and_failure_propagation():
     assert pade.cf_config==PadeConfig(order=4)
     with pytest.raises(ValueError): RoughHestonPricer('other')
     with pytest.raises(TypeError): RoughHestonPricer('adams',PadeConfig())
-    with pytest.raises(ValueError): PadeConfig(6)
+    with pytest.raises(ValueError): PadeConfig(7)
     with pytest.raises(ValueError): AdamsConfig(0)
     args=dict(T=.5,K=100,option_params=(100,0,0),rough_heston_params=replace(PARAMS,H=1/6))
     with pytest.raises(FloatingPointError,match='order=5'):

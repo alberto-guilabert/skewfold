@@ -28,7 +28,11 @@ FREQUENCIES = np.array([0.1, 1, 3, 10, 1 - 0.5j, 3 - 0.5j])
 @pytest.mark.parametrize("alpha", [0.51, 0.6, 0.8, 1.0])
 def test_weights_integrate_constant_and_linear_functions(alpha):
     delta, steps = 0.03, 20
-    weights = _adams_weights(alpha, delta, steps, gamma(alpha + 2))
+    left, lag = _adams_weights(alpha, delta, steps, gamma(alpha + 2))
+    weights = np.zeros((steps+1, steps+1))
+    for k in range(1, steps+1):
+        weights[0,k] = left[k]
+        weights[1:k+1,k] = lag[:k][::-1]
     times = np.arange(steps + 1) * delta
     assert np.all(weights >= 0)
     assert np.all(weights[:, 0] == 0)
@@ -46,7 +50,7 @@ def test_weights_integrate_constant_and_linear_functions(alpha):
 
 def test_classical_weights_are_trapezoidal_and_not_cached():
     a = _adams_weights(1.0, 0.25, 4, gamma(3))
-    np.testing.assert_array_equal(a[:, 4], [0.125, 0.25, 0.25, 0.25, 0.125])
+    np.testing.assert_array_equal(np.r_[a[0,4], a[1,:4][::-1]], [0.125, 0.25, 0.25, 0.25, 0.125])
     b = _adams_weights(1.0, 0.25, 4, gamma(3))
     a[0, 4] = 99
     assert b[0, 4] == 0.125

@@ -17,3 +17,7 @@ __all__ += ['Diagnostic', 'finite_values', 'no_arbitrage_bounds', 'price_bounds'
             'AdamsRefinementConfig', 'FourierRefinementConfig', 'RefinementConfig',
             'RefinementStep', 'RefinementResult', 'ConvergenceError', 'price_change',
             'refine_prices']
+
+from .bootstrap import BootstrapResult, conformal_bootstrap
+
+__all__ += ['BootstrapResult', 'conformal_bootstrap']

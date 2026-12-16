@@ -4,6 +4,7 @@ from time import perf_counter
 import numpy as np
 from volcal.utils.black_scholes import vega, iv_solver
 from volcal.utils import black
+from volcal.utils.diagnostics import price_bounds
 from ..pricer import RoughHestonPricer
 from .config import CalibrationConfig
 
@@ -99,6 +100,10 @@ def price_quotes(pricer, quotes, params, negative_tolerance=1e-8):
             raise InvalidPrices('nonfinite model prices')
         if np.any(p < -negative_tolerance):
             raise InvalidPrices('material negative model prices')
+        if not price_bounds(p,T=t,K=np.asarray(quotes.K)[idx],option_params=(s,r,q),
+                option_type=np.asarray(quotes.option_type)[idx],atol=negative_tolerance,
+                **quotes.forward_kwargs(indices[0])).passed:
+            raise InvalidPrices(f"model price outside discounted bounds at T={t}")
         prices[idx] = p
     return prices
 

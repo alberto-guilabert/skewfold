@@ -9,3 +9,9 @@ from .characteristic_function import rough_heston_cf_adams, rough_heston_cf_pade
 
 __all__ = ["PARAMETER_ORDER", "RoughHestonParams", "rough_heston_cf_adams",
            "rough_heston_cf_pade"]
+
+from .pricer import RoughHestonPricer, AdamsConfig, PadeConfig, SinhConfig, conformal_bootstrap
+from .calibrator import calibrate as calibrate_rough_heston
+
+__all__ += ['RoughHestonPricer', 'AdamsConfig', 'PadeConfig', 'SinhConfig',
+            'conformal_bootstrap', 'calibrate_rough_heston']

@@ -84,7 +84,7 @@ def test_real_pade_singularity():
 
 def test_tiny_negative_not_clipped(monkeypatch):
     monkeypatch.setattr(RoughHestonPricer,'vanilla_price',lambda self,**kw: np.full(len(kw['K']),-1e-10))
-    obj = CalibrationObjective(quotes(), RoughHestonPricer('pade'))
+    obj = CalibrationObjective(quotes(option_type=['put','call']), RoughHestonPricer('pade'))
     assert obj([.2,1.5,.04,.4,.04,-.7]) == obj.loss([-1e-10,-1e-10])
     assert not obj.failures
 

@@ -5,7 +5,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from openpyxl import load_workbook
 
 
 @dataclass(frozen=True)
@@ -99,6 +98,7 @@ def load_surface(workbook, sheet, schema):
     if not isinstance(schema, MarketDataSchema):
         raise TypeError('schema must be MarketDataSchema')
     workbook = str(Path(workbook).resolve())
+    from openpyxl import load_workbook
     book = load_workbook(workbook, read_only=True, data_only=False)
     try:
         rows = list(book[sheet].values)
