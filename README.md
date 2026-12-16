@@ -2,9 +2,9 @@
 
 # Skewfold
 
-*The geometry of volatility.*
+Python library for European option pricing and calibration under Heston, SABR and Rough Heston models.
 
-**How much of a calibration error comes from the model, and how much comes from the numerical solver?** This Python library prices European options under Heston, SABR and Rough Heston. It pairs a fast calibration path with independent repricing, convergence checks and reproducible experiments.
+Includes fractional Adams and rational Padé solvers, SINH-accelerated Fourier inversion, numerical convergence studies and reproducible calibration benchmarks.
 
 [Quick start](#quick-start) · [Surface experiment](#one-surface-three-calibrations) · [Solver benchmarks](#accuracy-and-computational-cost) · [Parameter recovery](#recovering-the-hurst-parameter) · [Equation audit](docs/audit.md)
 
