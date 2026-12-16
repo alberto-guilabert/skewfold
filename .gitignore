@@ -52,3 +52,4 @@ docs/rough_heston/phase*.md
 /rough_heston_reference/
 .pytest_cache/
 .ruff_cache/
+HANDOFF.md
