@@ -44,6 +44,7 @@ def make_de_callback(
     early: DEEarlyStop = DEEarlyStop(),
     tag: str = "DE",
     params_max_items: int = 6,
+    verbose: bool = True,
 ) -> Callable[[np.ndarray, float], bool]:
     """
     Returns a SciPy differential_evolution callback (xk, convergence)->bool.
@@ -55,8 +56,9 @@ def make_de_callback(
         f"{tag:<5} {'iter':>5}  {'time':>9}  {'loss':>12}  {'best':>12}  "
         f"{'Δabs':>11}  {'Δrel':>9}  {'stale':>5}   params"
     )
-    print(header)
-    print("-" * len(header))
+    emit = print if verbose else lambda *args: None
+    emit(header)
+    emit("-" * len(header))
 
     def callback(xk: np.ndarray, convergence: float) -> bool:
         cur = float(obj(xk))
@@ -64,7 +66,7 @@ def make_de_callback(
 
         prev_best = float(state["best"])
         delta_abs = prev_best - cur
-        delta_rel = delta_abs / max(abs(prev_best), 1e-12)
+        delta_rel = delta_abs / max(abs(prev_best), 1e-12) if np.isfinite(prev_best) else np.inf
 
         improved = (cur < prev_best) and ((delta_rel > early.min_rel_improv) or (delta_abs > early.min_abs_improv))
         if improved:
@@ -76,17 +78,17 @@ def make_de_callback(
         elapsed = (datetime.now() - t0).total_seconds()
         p_str = _fmt_params(vec_to_params(xk), max_items=params_max_items)
 
-        print(
+        emit(
             f"{tag:<5} {state['iters']:5d}  {_fmt_elapsed(elapsed):>9}  "
             f"{_fmt_sci(cur):>12}  {_fmt_sci(float(state['best'])):>12}  "
             f"{_fmt_sci(delta_abs):>11}  {delta_rel:9.2e}  {state['stale']:5d}   {p_str}"
         )
 
         if (early.max_seconds is not None) and (elapsed >= early.max_seconds):
-            print(f"{tag:<5} ↳ early-stop: time budget reached ({early.max_seconds:.1f}s)")
+            emit(f"{tag:<5} ↳ early-stop: time budget reached ({early.max_seconds:.1f}s)")
             return True
         if early.patience and state["stale"] >= early.patience:
-            print(f"{tag:<5} ↳ early-stop: patience reached ({early.patience} stale iters)")
+            emit(f"{tag:<5} ↳ early-stop: patience reached ({early.patience} stale iters)")
             return True
         return False
 
@@ -99,6 +101,7 @@ def make_lbfgs_callback(
     *,
     tag: str = "LBFGS",
     params_max_items: int = 6,
+    verbose: bool = True,
 ) -> tuple[Callable[[np.ndarray], None], list[float]]:
     """
     Returns (callback, loss_history) for scipy.optimize.minimize.
@@ -109,8 +112,9 @@ def make_lbfgs_callback(
     header = (
         f"{tag:<5} {'iter':>5}  {'time':>9}  {'loss':>12}   params"
     )
-    print(header)
-    print("-" * len(header))
+    emit = print if verbose else lambda *args: None
+    emit(header)
+    emit("-" * len(header))
 
     def callback(xk: np.ndarray) -> None:
         cur = float(obj(xk))
@@ -119,7 +123,7 @@ def make_lbfgs_callback(
         elapsed = (datetime.now() - t0).total_seconds()
         p_str = _fmt_params(vec_to_params(xk), max_items=params_max_items)
 
-        print(
+        emit(
             f"{tag:<5} {len(loss_history):5d}  {_fmt_elapsed(elapsed):>9}  "
             f"{_fmt_sci(cur):>12}   {p_str}"
         )

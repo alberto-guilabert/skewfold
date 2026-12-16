@@ -1,46 +1,44 @@
 from dataclasses import dataclass
-from typing import Sequence, Any
 import numpy as np
-import pandas as pd
-from numpy.typing import ArrayLike
 
 from volcal.utils.params import vec_to_params
+from volcal.utils.diagnostics import price_bounds
 
 
 @dataclass(frozen=True, slots=True)
 class LossConfig:
-    param_keys: Sequence[str] = ("v0", "kappa", "theta", "sigma", "rho")
+    param_keys: tuple = ("v0","kappa","theta","sigma","rho")
     vega_floor: float = 1e-12
+    vega: bool = True
 
 
-def loss_function(
-    x: ArrayLike,
-    *,
-    pricer: Any,
-    S0: float,
-    df: pd.DataFrame,
-    cfg: LossConfig = LossConfig(),
-) -> float:
-    heston_params = vec_to_params(x, cfg.param_keys)
+def model_prices(df,pricer,S0,heston_params,side=None):
+    """Preserve individual forwards, rates, yields and original row order."""
+    model = np.empty(len(df))
+    keys = ['To expiry','Risk Free','Impl (Yld)']
+    if 'ImplFwd' in df:
+        keys.append('ImplFwd')
+    if not np.isfinite(df[keys].to_numpy(float)).all():
+        raise ValueError("nonfinite market inputs")
+    types = df['Option type'].to_numpy() if side is None else np.full(len(df),side)
+    strikes = df['Strike'].to_numpy(float)
+    for key,idx in df.groupby(keys,sort=False).indices.items():
+        t,r,q = key[:3]
+        inputs = dict(T=t,K=strikes[idx],option_params=(S0,r,q),
+                      F=key[3] if len(key)>3 else None,option_type=types[idx])
+        model[idx] = pricer.vanilla_price(**inputs,heston_params=heston_params)
+        if not price_bounds(model[idx],**inputs).passed:
+            raise FloatingPointError(f'Heston price outside financial bounds at T={t}')
+    return model
 
-    T = df["To expiry"].to_numpy(dtype=np.float64)
-    K = df["Strike"].to_numpy(dtype=np.float64)
-    r = df["Risk Free"].to_numpy(dtype=np.float64)
-    q = df["Impl (Yld)"].to_numpy(dtype=np.float64)
-    market = df["Market price"].to_numpy(dtype=np.float64)
-    vega = np.maximum(df["Vega"].to_numpy(dtype=np.float64), cfg.vega_floor)
-    opt_type = df["Option type"].to_numpy(dtype=str)
 
-    model = np.empty_like(market)
-    for Tj in np.unique(T):
-        idx = (T == Tj)
-        model[idx] = pricer.vanilla_price(
-            T=float(Tj),
-            K=K[idx],
-            option_params=(float(S0), float(r[idx][0]), float(q[idx][0])),
-            heston_params=heston_params,
-            option_type=opt_type[idx],
-        )
-
-    err = (market - model) / vega
-    return float(np.mean(err * err))
+def loss_function(x,*,pricer,S0,df,cfg=LossConfig()):
+    prices = model_prices(df,pricer,S0,vec_to_params(x,cfg.param_keys))
+    scale = 1.
+    if cfg.vega:
+        vega = df['Vega'].to_numpy(float)
+        if (not np.isfinite(vega).all() or (vega<0).any()
+                or not np.isfinite(cfg.vega_floor) or cfg.vega_floor<=0):
+            raise ValueError('invalid vega normalization')
+        scale = np.maximum(vega,cfg.vega_floor)
+    return float(np.mean(((prices-df['Market price'].to_numpy())/scale)**2))

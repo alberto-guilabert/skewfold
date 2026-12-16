@@ -1,0 +1,691 @@
+{
+  "generator": [
+    [
+      0.68,
+      {
+        "kappa": 2.2,
+        "theta": 0.034,
+        "sigma": 0.52,
+        "v0": 0.052,
+        "rho": -0.78
+      }
+    ],
+    [
+      0.32,
+      {
+        "kappa": 0.7,
+        "theta": 0.091,
+        "sigma": 0.32,
+        "v0": 0.029,
+        "rho": -0.15
+      }
+    ]
+  ],
+  "heston": {
+    "de": "Maximum number of iterations has been exceeded.",
+    "local": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "local_success": true,
+    "failures": [],
+    "loss": 1.44158596850525e-06,
+    "params": [
+      0.04401258982496913,
+      2.548741376082398,
+      0.04154385337402959,
+      0.5190932591464982,
+      -0.6317410251222515
+    ]
+  },
+  "sabr": [
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "local_success": true,
+      "failures": [],
+      "loss": 3.449575757324224e-07,
+      "params": [
+        0.2054592620617563,
+        1.0,
+        -0.6789257687176319,
+        1.0361087025749598
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [],
+      "loss": 1.909096468503785e-07,
+      "params": [
+        0.2018860266559075,
+        1.0,
+        -0.7048175527663183,
+        0.91132073613081
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.8520234961353382,
+            5.885545779465966
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 2.5622267255798105e-07,
+      "params": [
+        0.19903035479095166,
+        1.0,
+        -0.7136753238157745,
+        0.8457517512245093
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            3.80011946114507,
+            1.0,
+            -0.6778524770784609,
+            5.206631416952821
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.8608812671847943,
+            5.819976794559665
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.4343179917728475,
+            1.0,
+            -0.8744665737877831,
+            5.7217059056279505
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 1.5836103322663064e-07,
+      "params": [
+        0.19368369964829651,
+        1.0,
+        -0.7056106532982892,
+        0.7260073673273648
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            0.3932718413956686,
+            1.0,
+            -0.8752637903474061,
+            8.413138864656627
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.80011946114507,
+            1.0,
+            -0.6778524770784609,
+            5.206631416952821
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.747520197753939,
+            1.0,
+            -0.4953607201650812,
+            7.752030261026206
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.852816596667309,
+            5.7002324106625215
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.9500018012283578,
+            1.0,
+            -0.6815039843294179,
+            9.069461561090538
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 6.664929357548384e-08,
+      "params": [
+        0.19147218496799479,
+        1.0,
+        -0.6910068653284857,
+        0.6317363607911625
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            0.3932718413956686,
+            1.0,
+            -0.8752637903474061,
+            8.413138864656627
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.80011946114507,
+            1.0,
+            -0.6778524770784609,
+            5.206631416952821
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.747520197753939,
+            1.0,
+            -0.4953607201650812,
+            7.752030261026206
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.8382128086975055,
+            5.605961404126319
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.9499407298263132,
+            1.0,
+            -0.9478407337393402,
+            2.7215165766713802
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.494508178553483,
+            1.0,
+            -0.9463744692102521,
+            3.0660393631209897
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.009301588897257,
+            1.0,
+            -0.8203663201532777,
+            1.864719562230416
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            0.03292857717444164,
+            1.0,
+            -0.9502294624407241,
+            7.341187448869373
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.7780393595763786,
+            1.0,
+            -0.9174405061516562,
+            2.9802850646295753
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 3.1127712082614584e-08,
+      "params": [
+        0.1910165392172472,
+        1.0,
+        -0.6784170281445326,
+        0.5551901305126374
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            0.3932718413956686,
+            1.0,
+            -0.8752637903474061,
+            8.413138864656627
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.80011946114507,
+            1.0,
+            -0.6778524770784609,
+            5.206631416952821
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.747520197753939,
+            1.0,
+            -0.4953607201650812,
+            7.752030261026206
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.8256229715135525,
+            5.529415173847793
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.6600176603523975,
+            1.0,
+            -0.5517189340358734,
+            5.192553923918945
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.8254440954834488,
+            1.0,
+            -0.833737273161866,
+            7.6276773907095885
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.9494850840755658,
+            1.0,
+            -0.9352508965553871,
+            2.6449703463928556
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            0.8855319525663135,
+            1.0,
+            -0.8631971633817738,
+            3.4794855943873237
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.1118871886417727,
+            1.0,
+            -0.8600357261163657,
+            8.318575480191868
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.526870366382835,
+            1.0,
+            -0.7963010363319798,
+            7.9436503690215154
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.2035803966033585,
+            1.0,
+            -0.9771352344038103,
+            3.4361329575290203
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.2122660073405425,
+            1.0,
+            -0.8665171662700233,
+            5.99882989828746
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.441374724460873,
+            1.0,
+            -0.8152307711596859,
+            3.3509896761917095
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 1.0062738948939866e-08,
+      "params": [
+        0.1923724222958996,
+        1.0,
+        -0.657421131363113,
+        0.44870326984659414
+      ]
+    },
+    {
+      "de": "Maximum number of iterations has been exceeded.",
+      "local": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "local_success": true,
+      "failures": [
+        [
+          [
+            0.3932718413956686,
+            1.0,
+            -0.8752637903474061,
+            8.413138864656627
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.80011946114507,
+            1.0,
+            -0.6778524770784609,
+            5.206631416952821
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.747520197753939,
+            1.0,
+            -0.4953607201650812,
+            7.752030261026206
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.253043094235088,
+            1.0,
+            -0.8046270747321328,
+            5.42292831318175
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.6888974617632346,
+            1.0,
+            -0.8441613466788694,
+            0.9452187105419902
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.6600176603523975,
+            1.0,
+            -0.5517189340358734,
+            5.192553923918945
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.8267999785621014,
+            1.0,
+            -0.7972776537008159,
+            7.6276773907095885
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.9508409671542182,
+            1.0,
+            -0.9142549997739674,
+            2.5384834857268124
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            0.8874495972752463,
+            1.0,
+            -0.8631971633817738,
+            3.3887823909961625
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.1123903664138357,
+            1.0,
+            -0.8012119112619689,
+            8.318575480191868
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            4.526870366382835,
+            1.0,
+            -0.7963010363319798,
+            7.9436503690215154
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            2.8038303061643837,
+            1.0,
+            -0.7180341519309327,
+            1.9911258575687207
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            3.911802544092951,
+            1.0,
+            -0.6026088862306,
+            3.4361329575290203
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            0.368224017009104,
+            1.0,
+            -0.9283467654253239,
+            7.655474741811778
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ],
+        [
+          [
+            1.7306199155700994,
+            1.0,
+            -0.9791840643875281,
+            2.4650037962046403
+          ],
+          "Hagan expansion produced invalid implied volatility"
+        ]
+      ],
+      "loss": 4.3938547784374615e-09,
+      "params": [
+        0.1945972823205661,
+        1.0,
+        -0.6380479014924908,
+        0.3813978235244788
+      ]
+    }
+  ],
+  "rough": {
+    "params": {
+      "H": 0.49,
+      "kappa": 2.3570505253894445,
+      "theta": 0.04165901138550225,
+      "sigma": 0.507653682288322,
+      "v0": 0.04395073091724232,
+      "rho": -0.6277947163961263
+    },
+    "de": {
+      "success": false,
+      "status": null,
+      "message": "Maximum number of iterations has been exceeded.",
+      "loss": 0.00026533315873157956,
+      "evaluations": 72,
+      "iterations": 3
+    },
+    "local": {
+      "success": true,
+      "status": 0,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+      "loss": 1.477912879061488e-06,
+      "evaluations": 490,
+      "iterations": 61
+    },
+    "loss": 1.4779128790430323e-06,
+    "failures": [
+      {
+        "category": "invalid_prices",
+        "parameters": [
+          0.24874086871760978,
+          0.5801198208282083,
+          0.149010520918488,
+          0.21254953416662317,
+          0.01492772642750323,
+          -0.8778667540273634
+        ],
+        "message": "InvalidPrices: material negative model prices"
+      },
+      {
+        "category": "invalid_prices",
+        "parameters": [
+          0.28277640061352644,
+          0.7437940852540044,
+          0.03810750391911211,
+          0.1991608109842151,
+          0.014160400810135157,
+          -0.8870239152146486
+        ],
+        "message": "InvalidPrices: material negative model prices"
+      },
+      {
+        "category": "invalid_prices",
+        "parameters": [
+          0.25145892929326524,
+          1.2952535211187817,
+          0.07276783979202613,
+          0.1991608109842151,
+          0.011004269942178152,
+          -0.8870239152146486
+        ],
+        "message": "InvalidPrices: material negative model prices"
+      }
+    ]
+  },
+  "errors": {
+    "IV": {
+      "fit": {
+        "n": 88,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      },
+      "holdout": {
+        "n": 32,
+        "rmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    "Heston": {
+      "fit": {
+        "n": 88,
+        "rmse": 12.126564517878371,
+        "max_abs": 42.17822473303823
+      },
+      "holdout": {
+        "n": 32,
+        "rmse": 11.441875918895793,
+        "max_abs": 21.8989422327201
+      }
+    },
+    "SABR": {
+      "fit": {
+        "n": 88,
+        "rmse": 3.6446613830246433,
+        "max_abs": 9.638220973703094
+      },
+      "holdout": {
+        "n": 32,
+        "rmse": 3.4561738893335128,
+        "max_abs": 8.458978943780004
+      }
+    },
+    "Rough": {
+      "fit": {
+        "n": 88,
+        "rmse": 12.272810102340182,
+        "max_abs": 38.37136169115241
+      },
+      "holdout": {
+        "n": 32,
+        "rmse": 11.79495046556851,
+        "max_abs": 23.94243267959839
+      }
+    },
+    "Adams": {
+      "fit": {
+        "n": 88,
+        "rmse": 12.597401443591377,
+        "max_abs": 38.65974829188434
+      },
+      "holdout": {
+        "n": 32,
+        "rmse": 12.09851119426728,
+        "max_abs": 23.611720305461436
+      }
+    }
+  }
+}

@@ -44,3 +44,12 @@ data/**/*.xls
 
 # Private licensed market data
 /private-market-data/
+
+# Private development / research phase notes
+docs/rough_heston/phase*.md
+
+# Read-only local source and licensed workbooks
+/rough_heston_reference/
+.pytest_cache/
+.ruff_cache/
+HANDOFF.md
