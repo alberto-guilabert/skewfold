@@ -43,9 +43,8 @@ def save(fig,name):
 def sheet(n,title,subtitle,rows=1,cols=1,height=4.7,**opts):
     fig,axes = plt.subplots(rows,cols,figsize=(13,height),squeeze=False,**opts)
     fig.subplots_adjust(left=.075,right=.97,top=1-1.25/height,bottom=.67/height,wspace=.31,hspace=.52)
-    fig.text(.043,1-.38/height,n,color=TEAL,weight='bold',size=14,fontfamily='monospace')
-    fig.text(.088,1-.38/height,title,weight='bold',size=16)
-    fig.text(.088,1-.68/height,subtitle,color='#496279',size=10.5)
+    fig.text(.043,1-.38/height,title,weight='bold',size=16)
+    fig.text(.043,1-.68/height,subtitle,color='#496279',size=10.5)
     return fig,axes.ravel()
 
 
@@ -74,18 +73,15 @@ def hero():
                 ax.plot([xx[i],x[i]+.42*ys[j+1]],[yy[i],.43*ys[j+1]+.66*z[j+1,i]-.14*x[i]],
                         color='#8ee3dd',alpha=.44,lw=.64)
     ax.set(xlim=(-.03,1.45),ylim=(-.18,.97))
-    fig.text(.054,.819,'QUANTITATIVE  FINANCE    /    RESEARCH',color='#8fe3d7',
-             family='monospace',weight='bold',size=11)
-    fig.text(.048,.52,'skewfold',size=79,color='white',weight='bold')
+    fig.text(.048,.52,'skewfold',size=58,color='white',weight='bold')
     fig.text(.054,.38,'Pricing and calibrating\nstochastic volatility',size=20,
              color='#e3edf6',va='top',linespacing=1.2)
     fig.text(.054,.08,'HESTON    /    SABR    /    ROUGH HESTON',color='#8fe3d7',family='monospace',size=11)
-    fig.text(.96,.08,'SYNTHETIC IV    ·    30–730 DAYS',ha='right',color='#c9dbe6',family='monospace',size=10)
     save(fig,'hero')
 
 
 def surfaces():
-    fig,axes = sheet('01','One market, three fits','Synthetic Black IV (%)  /  Equal color scales across panels  /  White dots mark held-out strikes',cols=4,height=4.65)
+    fig,axes = sheet('01','Synthetic volatility surfaces','Synthetic Black IV (%)  /  Equal color scales across panels  /  White dots mark held-out strikes',cols=4,height=4.65)
     fig.subplots_adjust(right=.91,wspace=.12)
     for i,(ax,name) in enumerate(zip(axes,vol)):
         im = ax.pcolormesh(m*100,days,vol[name],cmap=CM,vmin=16,vmax=27,shading='nearest')
@@ -116,7 +112,7 @@ def smiles():
 
 
 def residuals():
-    fig,axes = sheet('03','Where the models miss','Model minus synthetic IV in volatility basis points   /   Both training and held-out quotes',cols=3,height=4.9)
+    fig,axes = sheet('03','Implied volatility residuals','Model minus synthetic IV in volatility basis points   /   Both training and held-out quotes',cols=3,height=4.9)
     fig.subplots_adjust(right=.91,wspace=.16)
     lim = max(abs(vol[k]-vol['IV']).max()*100 for k in MODELS)
     for i,(ax,k) in enumerate(zip(axes,MODELS)):
@@ -133,7 +129,7 @@ def residuals():
 
 
 def sensitivity():
-    fig,(ax,bx) = sheet('04','The classical limit','Five variance parameters fixed   /   Six-month options   /   Adams with 2,400 steps',cols=2,height=5.)
+    fig,(ax,bx) = sheet('04','Classical Heston limit','Five variance parameters fixed   /   Six-month options   /   Adams with 2,400 steps',cols=2,height=5.)
     x = np.linspace(80,120,41)
     rows = bench['sensitivity']
     for j in [0,1,2,3,7]:
@@ -152,7 +148,7 @@ def sensitivity():
 
 
 def numerical():
-    fig,(ax,bx) = sheet('05','Resolution, error and cost','Adams reference at 6,400 steps   /   Price errors in spot currency   /   Seven warm timings per point',cols=2,height=5.)
+    fig,(ax,bx) = sheet('05','Numerical convergence and runtime','Adams reference at 6,400 steps   /   Price errors in spot currency   /   Seven warm timings per point',cols=2,height=5.)
     for mode,label,col in [('price','41 prices',TEAL),('cf','64 CF values',BLUE)]:
         group = [v for k,v in bench[mode].items() if k.startswith('Adams')]
         ax.loglog([400,800,1600,3200],[v['max_abs'] for v in group],'o-',label=label,color=col)
@@ -178,7 +174,7 @@ def numerical():
 def recovery():
     rows = json.loads((DATA/'recovery.json').read_text())
     assert len(rows)==36
-    fig,axes = sheet('06','Can the calibration recover H?','Top  /  Profiled loss for seed 17, with five parameters reoptimized at each H.     Bottom  /  All three free-H estimates.',
+    fig,axes = sheet('06','Hurst parameter recovery','Top  /  Profiled loss for seed 17, with five parameters reoptimized at each H.     Bottom  /  All three free-H estimates.',
                      rows=2,cols=4,height=7.6)
     for i,h in enumerate([.05,.1,.2,.4]):
         ax,bx = axes[i],axes[i+4]
