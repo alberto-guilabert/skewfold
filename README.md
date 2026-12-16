@@ -6,31 +6,6 @@ Python library for European option pricing and calibration under Heston, SABR an
 
 Includes fractional Adams and rational Padé solvers, SINH-accelerated Fourier inversion, numerical convergence studies and reproducible calibration benchmarks.
 
-[Quick start](#quick-start) · [Surface experiment](#one-surface-three-calibrations) · [Solver benchmarks](#accuracy-and-computational-cost) · [Parameter recovery](#recovering-the-hurst-parameter) · [Equation audit](docs/audit.md)
-
-## One surface, three calibrations
-
-![Four common-scale implied volatility surfaces showing synthetic market, Heston, SABR and Rough Heston](docs/figures/surfaces.png)
-
-The **synthetic market** mixes two Heston *prices* with weights 68% and 32%, then inverts each price to Black volatility. The mixture creates a surface outside a single parameter set. Eight expiries span 30–730 calendar days. Each has 15 forward strikes between 86% and 114%. We fit 88 observations and reserve 32 for strike interpolation at the same expiries.
-
-| Fit and evaluation | Free parameters | Training IV RMSE | Held-out IV RMSE | Worst held-out error |
-|---|---:|---:|---:|---:|
-| Heston · Laguerre fit, sinh check | 5 | 12.13 bp | 11.44 bp | 21.90 bp |
-| SABR · fixed β = 1 | 3 × 8 | 3.64 bp | 3.46 bp | 8.46 bp |
-| Rough Heston · Padé (4,4) | 6 | 12.27 bp | 11.79 bp | 23.94 bp |
-| Same rough fit · Adams repricing | unchanged | 12.60 bp | 12.10 bp | 23.61 bp |
-
-One volatility basis point is 0.0001 in decimal IV. SABR fits each smile separately with 24 free parameters. Heston and Rough Heston share one vector across all maturities. The rough fit reached its upper bound $H=0.49$. These results measure interpolation on a single synthetic surface. They provide no time-forward or real-market performance evidence.
-
-![Smiles at 30, 182 and 730 days with fitted lines and training and held-out markers](docs/figures/smiles.png)
-
-The largest Heston-family errors concentrate in short-dated wings. Across all four evaluations, the sampled normalized calls passed calendar, vertical spread and butterfly checks. The triangles below mark withheld strikes at 90%, 96%, 102% and 108% of forward.
-
-![Signed model minus market IV residuals with a shared zero-centered color scale](docs/figures/residuals.png)
-
-[Panel and predictions](research/results/surface.csv) · [Parameters, losses and rejected trials](research/results/calibration.json) · [Data generator and optimization settings](research/surface.py)
-
 ## Quick start
 
 Python 3.10 or later. From the repository root, install the package and development dependencies.
@@ -62,6 +37,29 @@ print(engine.vanilla_price(**trade, rough_heston_params=rough))
 ```
 
 The common market tuple is $(S_0,r,q)$, with years, decimal volatility and continuously compounded rates. Pass `F=` to override carry with a quoted forward. The same forward must be used for pricing, parity and inversion.
+
+## Synthetic calibration benchmark
+
+![Four common-scale implied volatility surfaces showing synthetic market, Heston, SABR and Rough Heston](docs/figures/surfaces.png)
+
+The **synthetic market** mixes two Heston *prices* with weights 68% and 32%, then inverts each price to Black volatility. The mixture creates a surface outside a single parameter set. Eight expiries span 30–730 calendar days. Each has 15 forward strikes between 86% and 114%. We fit 88 observations and reserve 32 for strike interpolation at the same expiries.
+
+| Fit and evaluation | Free parameters | Training IV RMSE | Held-out IV RMSE | Worst held-out error |
+|---|---:|---:|---:|---:|
+| Heston · Laguerre fit, sinh check | 5 | 12.13 bp | 11.44 bp | 21.90 bp |
+| SABR · fixed β = 1 | 3 × 8 | 3.64 bp | 3.46 bp | 8.46 bp |
+| Rough Heston · Padé (4,4) | 6 | 12.27 bp | 11.79 bp | 23.94 bp |
+| Same rough fit · Adams repricing | unchanged | 12.60 bp | 12.10 bp | 23.61 bp |
+
+One volatility basis point is 0.0001 in decimal IV. SABR fits each smile separately with 24 free parameters. Heston and Rough Heston share one vector across all maturities. The rough fit reached its upper bound $H=0.49$. These results measure interpolation on a single synthetic surface. They provide no time-forward or real-market performance evidence.
+
+![Smiles at 30, 182 and 730 days with fitted lines and training and held-out markers](docs/figures/smiles.png)
+
+The largest Heston-family errors concentrate in short-dated wings. Across all four evaluations, the sampled normalized calls passed calendar, vertical spread and butterfly checks. The triangles below mark withheld strikes at 90%, 96%, 102% and 108% of forward.
+
+![Signed model minus market IV residuals with a shared zero-centered color scale](docs/figures/residuals.png)
+
+[Panel and predictions](research/results/surface.csv) · [Parameters, losses and rejected trials](research/results/calibration.json) · [Data generator and optimization settings](research/surface.py)
 
 ## Mathematical foundations
 
@@ -126,28 +124,7 @@ The profile is a local optimization diagnostic. A shallow minimum means changes 
 
 [Parameter errors](research/results/recovery_summary.csv) · [Synthetic panels](research/results/panels.json) · [All fits, profiles, Jacobian singular values and statuses](research/results/recovery.json)
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A[Explicit market schema] --> B[Forward quotes and Black inversion]
-    S[Synthetic panels] --> B
-    B --> C[Bounded calibration]
-    C --> H[Heston affine CF]
-    C --> R[Rough Riccati]
-    C --> V[SABR smiles]
-    H --> G[Gauss–Laguerre]
-    H --> F[Covered-call sinh]
-    R --> P[Adams or Padé]
-    P --> F
-    V --> D[Prices and implied vols]
-    F --> D
-    G --> D
-    D --> Q[Parity, bounds and refinement]
-    Q --> E[Benchmarks and figures]
-```
-
-## Reproduce the research
+## Reproducibility
 
 Run from the project root after installing the development extra. Each calculation writes into `research/results/`. To redraw the figures alone, run the last command against the saved files.
 
@@ -164,7 +141,7 @@ python -m research.figures
 
 The optional historical checks require the trusted Git revision and the original local Python files, respectively. Run `python -m research.audit_heston` and `python -m research.compare_reference /path/to/rough_heston_reference` only with those sources available.
 
-## Evidence and limitations
+## Numerical limitations
 
 The [audit](docs/audit.md) separates confirmed defects from modelling assumptions and numerical limitations. It includes the [unclipped Heston replay](research/results/legacy.json), [local source comparison](research/results/reference.json) and [published examples](research/results/published.json). The unresolved Table 1 discrepancy and a negative Padé wing price remain visible. Raw outputs are never projected onto price bounds. Inspect optimizer statuses and refinement histories before relying on a fit.
 
