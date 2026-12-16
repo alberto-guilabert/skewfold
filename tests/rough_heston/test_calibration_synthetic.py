@@ -1,11 +1,11 @@
 """Small deterministic optimizer budgets, never production DE searches."""
 import numpy as np
 import pytest
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.calibrator import PreparedQuotes, CalibrationConfig, calibrate
-from volcal.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.calibrator import PreparedQuotes, CalibrationConfig, calibrate
+from skewfold.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
     SinhConfig, RefinementConfig, FourierRefinementConfig)
-from volcal.utils.black_scholes import iv_solver
+from skewfold.utils.black_scholes import iv_solver
 
 TRUE = RoughHestonParams(.2,1.5,.04,.4,.04,-.7)
 GRID = SinhConfig(spacing=.05,nodes=120)

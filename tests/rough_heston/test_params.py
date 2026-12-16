@@ -3,7 +3,7 @@ from dataclasses import FrozenInstanceError, replace
 import numpy as np
 import pytest
 
-from volcal.rough_heston import PARAMETER_ORDER, RoughHestonParams
+from skewfold.rough_heston import PARAMETER_ORDER, RoughHestonParams
 
 
 PARAMS = RoughHestonParams(0.1, 1.5, 0.04, 0.4, 0.03, -0.7)

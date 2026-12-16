@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 from scipy.special import gamma as cgamma, rgamma
 
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.characteristic_function.pade_coefficients import COEFFICIENTS
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.characteristic_function.pade_coefficients import COEFFICIENTS
 
 PARAMS = RoughHestonParams(.1, 1.5, .04, .4, .04, -.7)
 

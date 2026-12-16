@@ -2,9 +2,9 @@
 from time import perf_counter
 import numpy as np
 import pytest
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.pricer import AdamsConfig, PadeConfig, RoughHestonPricer, SinhConfig
-from volcal.utils.black_scholes import iv_solver, vega
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.pricer import AdamsConfig, PadeConfig, RoughHestonPricer, SinhConfig
+from skewfold.utils.black_scholes import iv_solver, vega
 
 CASES=[(.05,.05,-.7,.4),(.2,.5,-.7,.4),(.49,2,.7,.8),(.5,1,0,.1)]
 

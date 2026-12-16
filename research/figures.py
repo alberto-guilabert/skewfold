@@ -76,7 +76,7 @@ def hero():
     ax.set(xlim=(-.03,1.45),ylim=(-.18,.97))
     fig.text(.054,.819,'QUANTITATIVE  FINANCE    /    RESEARCH',color='#8fe3d7',
              family='monospace',weight='bold',size=11)
-    fig.text(.048,.52,'volcal',size=79,color='white',weight='bold')
+    fig.text(.048,.52,'skewfold',size=79,color='white',weight='bold')
     fig.text(.054,.38,'Pricing and calibrating\nstochastic volatility',size=20,
              color='#e3edf6',va='top',linespacing=1.2)
     fig.text(.054,.08,'HESTON    /    SABR    /    ROUGH HESTON',color='#8fe3d7',family='monospace',size=11)

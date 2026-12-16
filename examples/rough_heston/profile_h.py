@@ -17,10 +17,10 @@ import sys
 
 import numpy as np
 import scipy
-from volcal.rough_heston.calibrator import CalibrationConfig
-from volcal.rough_heston.calibrator.profile import h_grid, profile_h
-from volcal.rough_heston.calibrator.synthetic import TRUE_PARAMS, synthetic_quotes
-from volcal.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
+from skewfold.rough_heston.calibrator import CalibrationConfig
+from skewfold.rough_heston.calibrator.profile import h_grid, profile_h
+from skewfold.rough_heston.calibrator.synthetic import TRUE_PARAMS, synthetic_quotes
+from skewfold.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
     SinhConfig, RefinementConfig, FourierRefinementConfig, refine_prices)
 
 

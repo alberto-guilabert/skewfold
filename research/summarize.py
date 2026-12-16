@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 from research.recovery import GRID, NOISE, ROOT, SEEDS, TRUTHS
-from volcal.rough_heston import PARAMETER_ORDER
+from skewfold.rough_heston import PARAMETER_ORDER
 
 
 def main():

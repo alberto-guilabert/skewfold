@@ -8,15 +8,15 @@ from scipy.integrate import quad, solve_ivp
 from scipy.special import ndtr
 from research.audit_heston import CASES, reference
 from research.published import lewis_reference, notebook
-from volcal.heston import HestonPricer, heston_cf
-from volcal.heston.calibrator import calibrate_heston, HestonCalibrationConfig
-from volcal.heston.calibrator.refine_data import refine_data
-from volcal.rough_heston import (RoughHestonParams, RoughHestonPricer, PadeConfig,
+from skewfold.heston import HestonPricer, heston_cf
+from skewfold.heston.calibrator import calibrate_heston, HestonCalibrationConfig
+from skewfold.heston.calibrator.refine_data import refine_data
+from skewfold.rough_heston import (RoughHestonParams, RoughHestonPricer, PadeConfig,
                                   AdamsConfig, SinhConfig, conformal_bootstrap)
-from volcal.rough_heston.pricer import RefinementConfig, FourierRefinementConfig
-from volcal.sabr import SABRParams, sabr_iv, sabr_price, calibrate_sliced_sabr, CalibrationConfig
-from volcal.utils import black
-from volcal.utils.diagnostics import price_bounds, put_call_parity, strike_convexity, strike_monotonicity
+from skewfold.rough_heston.pricer import RefinementConfig, FourierRefinementConfig
+from skewfold.sabr import SABRParams, sabr_iv, sabr_price, calibrate_sliced_sabr, CalibrationConfig
+from skewfold.utils import black
+from skewfold.utils.diagnostics import price_bounds, put_call_parity, strike_convexity, strike_monotonicity
 
 P = RoughHestonParams(.2,1.5,.04,.4,.04,-.7)
 HP = dict(kappa=1.5,theta=.04,sigma=.4,v0=.04,rho=-.7)

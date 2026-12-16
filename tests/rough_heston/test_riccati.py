@@ -3,8 +3,8 @@ from math import gamma
 import numpy as np
 import pytest
 
-from volcal.rough_heston import RoughHestonParams
-from volcal.rough_heston.characteristic_function import (
+from skewfold.rough_heston import RoughHestonParams
+from skewfold.rough_heston.characteristic_function import (
     characteristic_function_from_riccati,
     leading_riccati_term,
     riccati_rhs,

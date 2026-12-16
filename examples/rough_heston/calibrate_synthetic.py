@@ -3,11 +3,11 @@ import argparse
 from dataclasses import asdict
 import json
 import numpy as np
-from volcal.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
+from skewfold.rough_heston.pricer import (RoughHestonPricer, PadeConfig, AdamsConfig,
     SinhConfig, RefinementConfig, FourierRefinementConfig, refine_prices)
-from volcal.rough_heston.calibrator import CalibrationConfig, calibrate
+from skewfold.rough_heston.calibrator import CalibrationConfig, calibrate
 
-from volcal.rough_heston.calibrator.synthetic import TRUE_PARAMS, synthetic_quotes
+from skewfold.rough_heston.calibrator.synthetic import TRUE_PARAMS, synthetic_quotes
 
 
 def summary(result, truth=TRUE_PARAMS):

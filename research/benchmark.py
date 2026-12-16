@@ -7,10 +7,10 @@ from time import perf_counter
 import numpy as np
 import scipy
 import numba
-from volcal.heston import HestonPricer
-from volcal.rough_heston import (RoughHestonParams, RoughHestonPricer,
+from skewfold.heston import HestonPricer
+from skewfold.rough_heston import (RoughHestonParams, RoughHestonPricer,
     PadeConfig, AdamsConfig, SinhConfig, rough_heston_cf_adams, rough_heston_cf_pade)
-from volcal.utils import black
+from skewfold.utils import black
 from research.audit_heston import CASES, reference
 from research.published import lewis_reference
 

@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from volcal.rough_heston.pricer import SinhConfig, vanilla_price_from_cf
-from volcal.rough_heston.pricer.sinh import fourier_nodes, covered_call_integral
-from volcal.utils.black_scholes import price
+from skewfold.rough_heston.pricer import SinhConfig, vanilla_price_from_cf
+from skewfold.rough_heston.pricer.sinh import fourier_nodes, covered_call_integral
+from skewfold.utils.black_scholes import price
 
 
 @pytest.mark.parametrize('T', [.001, .02, .5, 3.])

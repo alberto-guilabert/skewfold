@@ -14,12 +14,12 @@ import sys
 import numpy as np
 import scipy
 
-from volcal.rough_heston.calibrator.config import CalibrationConfig, ObjectiveConfig
-from volcal.rough_heston.calibrator.loss import CalibrationObjective, PreparedQuotes
-from volcal.rough_heston.calibrator.pipeline import _reprice
-from volcal.rough_heston.calibrator.profile import _local, financial_metrics, fixed_config
-from volcal.rough_heston.params import RoughHestonParams
-from volcal.rough_heston.pricer import AdamsConfig, RoughHestonPricer, SinhConfig
+from skewfold.rough_heston.calibrator.config import CalibrationConfig, ObjectiveConfig
+from skewfold.rough_heston.calibrator.loss import CalibrationObjective, PreparedQuotes
+from skewfold.rough_heston.calibrator.pipeline import _reprice
+from skewfold.rough_heston.calibrator.profile import _local, financial_metrics, fixed_config
+from skewfold.rough_heston.params import RoughHestonParams
+from skewfold.rough_heston.pricer import AdamsConfig, RoughHestonPricer, SinhConfig
 
 
 SELECTED_H = (.06, .12, .19, .20, .21, .27, .30)

@@ -15,7 +15,7 @@ $$
 
 The classical model uses $a=1$. We assume a true normalized stock martingale. The Feller condition $2\kappa\theta\ge\sigma^2$ is a classical boundary diagnostic, not a fitting constraint. Ratio, sign and time conventions matter more than parameter names.
 
-| Symbol in volcal | [El Euch & Rosenbaum, Theorem 4.1](https://arxiv.org/pdf/1609.02108) | [Boyarchenko, de Innocentis & Levendorskiĭ, v3](https://arxiv.org/pdf/2508.15080v3) | [Gatheral, RationalRoughHeston](https://github.com/jgatheral/RationalRoughHeston) |
+| Symbol in skewfold | [El Euch & Rosenbaum, Theorem 4.1](https://arxiv.org/pdf/1609.02108) | [Boyarchenko, de Innocentis & Levendorskiĭ, v3](https://arxiv.org/pdf/2508.15080v3) | [Gatheral, RationalRoughHeston](https://github.com/jgatheral/RationalRoughHeston) |
 |---|---|---|---|
 | $a$ | $\alpha$ | $\alpha$ | al |
 | $\kappa$ | $\lambda$ | $\gamma$ | lam |

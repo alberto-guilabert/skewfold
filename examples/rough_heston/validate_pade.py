@@ -8,8 +8,8 @@ from time import perf_counter
 import json
 
 import numpy as np
-from volcal.rough_heston import RoughHestonParams, rough_heston_cf_adams as adams, rough_heston_cf_pade as pade
-from volcal.rough_heston.characteristic_function.pade import _checked_coefficients
+from skewfold.rough_heston import RoughHestonParams, rough_heston_cf_adams as adams, rough_heston_cf_pade as pade
+from skewfold.rough_heston.characteristic_function.pade import _checked_coefficients
 
 
 def main():
